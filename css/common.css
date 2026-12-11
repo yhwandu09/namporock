@@ -1,3 +1,12 @@
+/* HUFS B 웹폰트 */
+@font-face {
+  font-family: "HUFS B";
+  src: url("../fonts/HUFSB.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
 /* 공통 색상 변수 */
 :root {
   --color-text-primary: #111;
