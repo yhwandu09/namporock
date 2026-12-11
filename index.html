@@ -1,0 +1,621 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>남포 ROCK Escape Room Cafe</title>
+    <!-- 파비콘 -->
+    <link rel="icon" type="image/png" href="images/favicon.png" />
+    <!-- 메인 페이지 스타일 -->
+    <link rel="stylesheet" href="css/reset.css" />
+    <link rel="stylesheet" href="css/common.css" />
+    <link rel="stylesheet" href="css/main.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/swiper@12/swiper-bundle.min.css"
+    />
+  </head>
+  <body>
+    <!-- 공통 헤더 -->
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="header-logo" href="#home" aria-label="남포 락 홈"
+          ><img src="images/header_logo.svg" alt="남포 ROCK Escape Room Cafe"
+        /></a>
+        <nav class="header-nav" aria-label="주요 메뉴">
+          <a href="#home">HOME</a><a href="#thema">THEMA</a
+          ><a href="#location">LOCATION</a>
+        </nav>
+        <button
+          class="menu-toggle"
+          type="button"
+          aria-label="메뉴 열기"
+          aria-expanded="false"
+          aria-controls="mobile-menu"
+        >
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </header>
+    <nav
+      class="mobile-menu"
+      id="mobile-menu"
+      aria-label="모바일 메뉴"
+      aria-hidden="true"
+    >
+      <div class="mobile-menu-panel">
+        <a href="#home">HOME</a><a href="#thema">THEMA</a
+        ><a href="#location">LOCATION</a>
+      </div>
+    </nav>
+
+    <!-- 메인 슬라이드 배너 -->
+    <main>
+      <section class="main-visual" id="home" aria-label="남포 락 메인 배너">
+        <ul class="main-visual-track">
+          <li class="main-visual-slide is-active" aria-hidden="false">
+            <picture
+              ><source
+                media="(max-width: 600px)"
+                srcset="images/mobile_main1.jpg" />
+              <img
+                src="images/main_01.jpg"
+                alt="남포 락 메인 배너 1"
+                fetchpriority="high"
+            /></picture>
+          </li>
+          <li class="main-visual-slide" aria-hidden="true">
+            <picture
+              ><source
+                media="(max-width: 600px)"
+                srcset="images/mobile_main2.jpg" />
+              <img
+                src="images/pc_main2.jpg"
+                alt="남포 락 메인 배너 2"
+                loading="lazy"
+            /></picture>
+          </li>
+          <li class="main-visual-slide" aria-hidden="true">
+            <picture
+              ><source
+                media="(max-width: 600px)"
+                srcset="images/mobile_main3.jpg" />
+              <img
+                src="images/pc_main3.jpg"
+                alt="남포 락 메인 배너 3"
+                loading="lazy"
+            /></picture>
+          </li>
+          <li
+            class="main-visual-slide main-visual-desktop-only"
+            aria-hidden="true"
+          >
+            <img
+              src="images/main_02.jpg"
+              alt="남포 락 메인 배너 4"
+              loading="lazy"
+            />
+          </li>
+          <li
+            class="main-visual-slide main-visual-desktop-only"
+            aria-hidden="true"
+          >
+            <img
+              src="images/pc_main5.jpg"
+              alt="남포 락 메인 배너 5"
+              loading="lazy"
+            />
+          </li>
+        </ul>
+        <div class="main-visual-controls">
+          <button
+            class="main-visual-arrow main-visual-prev"
+            type="button"
+            aria-label="이전 슬라이드"
+          >
+            &#8249;
+          </button>
+          <button
+            class="main-visual-arrow main-visual-next"
+            type="button"
+            aria-label="다음 슬라이드"
+          >
+            &#8250;
+          </button>
+        </div>
+      </section>
+
+      <!-- 남포록 브랜드 소개 섹션 -->
+      <section class="shop-intro" id="shop" aria-labelledby="shop-intro-title">
+        <div class="shop-intro-inner">
+          <h2 class="shop-intro-title point-title" id="shop-intro-title">
+            <span>남포동에 잠긴 이야기,</span
+            ><span class="shop-intro-title-indent">당신이 완성할 기록.</span>
+          </h2>
+          <h2 class="shop-intro-title shop-intro-title-tablet point-title">
+            <span>남포동에 잠긴 이야기,</span
+            ><span class="shop-intro-title-indent">당신이 완성할 기록.</span>
+          </h2>
+          <div class="shop-intro-gallery" aria-label="남포 ROCK 내부 공간">
+            <figure class="shop-intro-photo shop-intro-photo-main">
+              <picture
+                ><source
+                  media="(max-width: 1024px)"
+                  srcset="images/shop4.png" />
+                <img
+                  class="shop-intro-image"
+                  src="images/shop1.png"
+                  alt="남포 ROCK의 클래식한 방탈출 공간"
+                  loading="lazy"
+              /></picture>
+            </figure>
+            <figure class="shop-intro-photo shop-intro-photo-mobile">
+              <img
+                class="shop-intro-image"
+                src="images/shop7.png"
+                alt="남포 ROCK의 클래식한 방탈출 공간"
+                loading="lazy"
+              />
+            </figure>
+            <div class="shop-intro-image-stack">
+              <figure class="shop-intro-photo">
+                <picture
+                  ><source
+                    media="(max-width: 1024px)"
+                    srcset="images/shop5.png" />
+                  <img
+                    class="shop-intro-image"
+                    src="images/shop2.png"
+                    alt="샹들리에와 책장이 있는 공간"
+                    loading="lazy"
+                /></picture>
+              </figure>
+              <figure class="shop-intro-photo">
+                <picture
+                  ><source
+                    media="(max-width: 1024px)"
+                    srcset="images/shop6.png" />
+                  <img
+                    class="shop-intro-image"
+                    src="images/shop3.png"
+                    alt="붉은 카펫이 깔린 방탈출 공간"
+                    loading="lazy"
+                /></picture>
+              </figure>
+            </div>
+          </div>
+          <div class="shop-intro-copy">
+            <p>궁금증은 시작이 되고,<br />발견은 경험이 됩니다.</p>
+            <p>남포-ROCK에서 특별한 시간을 만나보세요.</p>
+            <a
+              class="shop-intro-more"
+              href="thema.html"
+              aria-label="테마 페이지로 이동"
+              ><img src="images/more.png" alt="MORE"
+            /></a>
+          </div>
+        </div>
+      </section>
+
+      <!-- 테마 소개 및 카드 슬라이드 섹션 -->
+      <section class="thema-section" id="thema" aria-labelledby="thema-title">
+        <div class="thema-heading">
+          <h2 id="thema-title">테마 둘러보기</h2>
+          <p><span>낯선 즐거움</span>, 새로운 발견.</p>
+        </div>
+        <div class="thema-swiper swiper" aria-label="방탈출 테마 목록">
+          <ul class="swiper-wrapper">
+            <li class="swiper-slide">
+              <article class="thema-card">
+                <img
+                  class="thema-card-image"
+                  src="images/thema1.jpg"
+                  alt="Club Deep Nampo 테마 포스터"
+                  loading="lazy"
+                />
+                <h3>Club Deep Nampo</h3>
+                <p>
+                  위장 직원으로 취업한 비밀스러운 클럽 DEEP.<br />정체를 들키지
+                  않고,<br />지하 서버실의
+                  <strong>핵심 데이터를 확보</strong>해야 한다.
+                </p>
+              </article>
+            </li>
+            <li class="swiper-slide">
+              <article class="thema-card">
+                <img
+                  class="thema-card-image"
+                  src="images/thema2.jpg"
+                  alt="남포극장: 미개봉 필름의 저주 테마 포스터"
+                  loading="lazy"
+                />
+                <h3>남포극장 : 미개봉 필름의 저주</h3>
+                <p>
+                  그날의 상영은 왜 중단되었을까?<br /><strong
+                    >주의사항: 상영 중에는 퇴장할 수 없습니다.</strong
+                  >
+                </p>
+              </article>
+            </li>
+            <li class="swiper-slide">
+              <article class="thema-card">
+                <img
+                  class="thema-card-image"
+                  src="images/thema3.jpg"
+                  alt="현상 (DEVELOP) 테마 포스터"
+                  loading="lazy"
+                />
+                <h3>현상 (DEVELOP)</h3>
+                <p>
+                  붉은 빛만 남은 암실.<br />어둠 속에 숨어 있는 것은
+                  <strong>당신만이 아니다.</strong>
+                </p>
+              </article>
+            </li>
+            <li class="swiper-slide">
+              <article class="thema-card">
+                <img
+                  class="thema-card-image"
+                  src="images/thema4.jpg"
+                  alt="자갈치 심야상회: 심해의 보물 테마 포스터"
+                  loading="lazy"
+                />
+                <h3>자갈치 심야상회 : 심해의 보물</h3>
+                <p>
+                  깊은 밤에만 모습을 드러내는 비밀 암시장.<br />경비 교대까지
+                  남은 시간은 <strong>단 60분</strong>,<br />당신의 목표는 단
+                  하나!
+                </p>
+              </article>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- 고객 리뷰 섹션 -->
+      <section
+        class="review-section"
+        id="review"
+        aria-labelledby="review-title"
+      >
+        <div class="review-inner">
+          <h2 class="review-heading" id="review-title">
+            실제 고객님들의 솔직한 리뷰
+          </h2>
+          <div class="review-swiper swiper" aria-label="고객 리뷰 카드">
+            <ul class="swiper-wrapper">
+              <li class="swiper-slide">
+                <article class="review-card">
+                  <picture class="review-card-frame"
+                    ><source
+                      media="(max-width: 600px)"
+                      srcset="images/mobile_review2.png" />
+                    <img src="images/review1.png" alt="" loading="lazy"
+                  /></picture>
+                  <h3 class="review-card-label">붉은 암실 체험 후기</h3>
+                  <img
+                    class="review-avatar"
+                    src="images/review1-1.png"
+                    alt="리뷰 작성자의 체험 사진"
+                    loading="lazy"
+                  /><img
+                    class="review-lock"
+                    src="images/reviewgold.png"
+                    alt=""
+                    loading="lazy"
+                  />
+                  <div class="review-card-copy">
+                    <h4>
+                      “뻔한 데이트는<br class="review-mobile-break" />
+                      이제 그만!”
+                    </h4>
+                    <p class="review-card-category">붉은 암실<br />체험 후기</p>
+                    <p class="review-card-reviewer">
+                      박O연 · 26세 ·<br />커플 방문
+                    </p>
+                    <p class="review-card-body">
+                      매번 밥 먹고 카페 가는 데이트가 조금 지겨워져서<br
+                        class="review-desktop-break"
+                      />
+                      남자친구와 색다른 걸 해보려고 방문했어요.<br
+                        class="review-desktop-break"
+                      />
+                      어느 순간 게임이라는 것도 잊고 몰입했어요.<br
+                        class="review-desktop-break"
+                      />
+                      여기저기 뛰어다니고 단서 찾느라<br
+                        class="review-mobile-break"
+                      />
+                      둘 다 시간 가는 줄 몰랐습니다 ㅋㅋㅋ
+                    </p>
+                    <p class="review-card-summary">
+                      평범한 하루를 특별한 데이트로<br
+                        class="review-mobile-break"
+                      />
+                      바꾸고 싶다면 강력 추천!
+                    </p>
+                  </div>
+                  <p class="review-author">박O연 · 26세 · 커플 방문</p>
+                </article>
+              </li>
+              <li class="swiper-slide">
+                <article class="review-card">
+                  <picture class="review-card-frame"
+                    ><source
+                      media="(max-width: 600px)"
+                      srcset="images/mobile_review1.png" />
+                    <img src="images/review2.png" alt="" loading="lazy"
+                  /></picture>
+                  <h3 class="review-card-label">Club Deep Nampo 체험 후기</h3>
+                  <img
+                    class="review-avatar"
+                    src="images/review2-2.png"
+                    alt="리뷰 작성자의 체험 사진"
+                    loading="lazy"
+                  /><img
+                    class="review-lock"
+                    src="images/reviewgold.png"
+                    alt=""
+                    loading="lazy"
+                  />
+                  <div class="review-card-copy">
+                    <h4>
+                      “부모님이 저보다<br class="review-mobile-break" />
+                      더 재밌어하셨어요!”
+                    </h4>
+                    <p class="review-card-category">
+                      Club Deep<br />Nampo 체험 후기
+                    </p>
+                    <p class="review-card-reviewer">
+                      최O진 · 28세 ·<br />부모님 동반 방문
+                    </p>
+                    <p class="review-card-body">
+                      <span class="review-mobile-copy">
+                        부모님께 조금 특별한 추억을<br
+                          class="review-mobile-break"
+                        />
+                        만들어 드리고 싶어서 함께 방문했어요.<br
+                          class="review-mobile-break"
+                        />
+                        방탈출 경험이 없으신<br class="review-mobile-break" />
+                        부모님이 잘 즐기실 수 있을까 걱정했는데,<br
+                          class="review-mobile-break"
+                        />
+                        괜한 걱정이었네요!
+                      </span>
+                      <span class="review-desktop-copy">
+                        부모님께 조금 특별한 추억을 만들어 드리고 싶어서<br
+                          class="review-desktop-break"
+                        />
+                        함께 방문했어요.<br class="review-desktop-break" />
+                        방탈출 경험이 없으신 부모님이 잘 즐기실 수 있을까<br
+                          class="review-desktop-break"
+                        />
+                        걱정했는데, 괜한 걱정이었네요!
+                      </span>
+                    </p>
+                    <p class="review-card-summary">
+                      머리를 맞대고 함께하는 경험 자체가<br
+                        class="review-mobile-break"
+                      />
+                      행복했습니다.
+                    </p>
+                  </div>
+                  <p class="review-author">최O진 · 28세 · 부모님 동반 방문</p>
+                </article>
+              </li>
+              <li class="swiper-slide">
+                <article class="review-card">
+                  <picture class="review-card-frame"
+                    ><source
+                      media="(max-width: 600px)"
+                      srcset="images/mobile_review3.png" />
+                    <img src="images/review3.png" alt="" loading="lazy"
+                  /></picture>
+                  <h3 class="review-card-label">
+                    자갈치 심야상회: 심해의 보물 체험 후기
+                  </h3>
+                  <img
+                    class="review-avatar"
+                    src="images/review3-3.png"
+                    alt="리뷰 작성자의 체험 사진"
+                    loading="lazy"
+                  /><img
+                    class="review-lock"
+                    src="images/reviewgold.png"
+                    alt=""
+                    loading="lazy"
+                  />
+                  <div class="review-card-copy">
+                    <h4>
+                      “부산의 매력을<br class="review-mobile-break" />
+                      온 몸으로 경험함”
+                    </h4>
+                    <p class="review-card-category">
+                      <span class="review-desktop-copy"
+                        >자갈치 심야상회<br />심해의 보물 체험 후기</span
+                      >
+                      <span class="review-mobile-copy"
+                        >자갈치 심야상회:<br class="review-mobile-break" />
+                        심해의 보물체험 후기</span
+                      >
+                    </p>
+                    <p class="review-card-reviewer">
+                      <span class="review-desktop-copy"
+                        >정O진 · 31세 ·<br />외국인 동반 방문</span
+                      >
+                      <span class="review-mobile-copy"
+                        >정O진 · 31세 ·<br class="review-mobile-break" />
+                        외국인 동반 방문</span
+                      >
+                    </p>
+                    <p class="review-card-body">
+                      <span class="review-mobile-copy">
+                        영어를 즐길 수 있는 방탈출을<br
+                          class="review-mobile-break"
+                        />
+                        찾기가 쉽지 않았는데,<br class="review-mobile-break" />
+                        이곳은 영문테마를 지원해서 정말 만족스러웠습니다.<br
+                          class="review-mobile-break"
+                        />
+                        미국에서 놀러 온 친구가 부산의 매력에 푹 빠졌네요!
+                      </span>
+                      <span class="review-desktop-copy">
+                        영어를 즐길 수 있는 방탈출을 찾기가 쉽지 않았는데,<br
+                          class="review-desktop-break"
+                        />
+                        이곳은 영문테마를 지원해서 정말 만족스러웠습니다.<br
+                          class="review-desktop-break"
+                        />
+                        미국에서 놀러 온 친구가 부산의 매력에 푹 빠졌네요!
+                      </span>
+                    </p>
+                    <p class="review-card-summary">
+                      부산에서 조금 색다른 경험을<br
+                        class="review-mobile-break"
+                      />
+                      선물하고 싶다면 무조건 여기!
+                    </p>
+                  </div>
+                  <p class="review-author">정O진 · 31세 · 외국인 동반 방문</p>
+                </article>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- 매장 안내 및 마무리 사진 슬라이드 -->
+      <section
+        class="guide-section"
+        id="location"
+        aria-labelledby="guide-title"
+      >
+        <div class="guide-inner">
+          <div class="guide-heading">
+            <h2 id="guide-title">NAMPO-ROCK</h2>
+            <nav class="guide-links" aria-label="매장 링크">
+              <a href="#reservation">예약하기 &gt;</a
+              ><a
+                href="https://map.naver.com/p/search/%EB%B6%80%EC%82%B0%EA%B4%91%EC%97%AD%EC%8B%9C%20%EC%A4%91%EA%B5%AC%20%EC%9A%A9%EB%91%90%EC%82%B0%EA%B8%B8%2037-55"
+                target="_blank"
+                rel="noopener noreferrer"
+                >네이버 지도로 보기 &gt;</a
+              >
+            </nav>
+          </div>
+          <picture class="guide-bar"
+            ><source
+              media="(max-width: 600px)"
+              srcset="images/mobile_gudiebar.png" />
+            <source
+              media="(max-width: 1024px)"
+              srcset="images/tablet_gudiebar.png" />
+            <img src="images/pc_gudiebar.png" alt="" aria-hidden="true"
+          /></picture>
+          <p class="guide-address">부산광역시 중구 용두산길 37-55</p>
+          <p class="guide-hours">
+            영업시간: 11:00 - 20:00 &lt;매주 월 휴무&gt;
+          </p>
+          <div class="guide-slider" aria-label="남포 락 매장 사진">
+            <ul class="guide-slider-track">
+              <li class="guide-slide is-active" aria-hidden="false">
+                <picture
+                  ><source
+                    media="(max-width: 1024px)"
+                    srcset="images/tablet_ending1.png" />
+                  <img
+                    src="images/pc_ending1.jpg"
+                    alt="남포 락 매장 사진 1"
+                    fetchpriority="high"
+                /></picture>
+              </li>
+              <li class="guide-slide" aria-hidden="true">
+                <picture
+                  ><source
+                    media="(max-width: 1024px)"
+                    srcset="images/tablet_ending2.png" />
+                  <img
+                    src="images/pc_ending2.jpg"
+                    alt="남포 락 매장 사진 2"
+                    loading="lazy"
+                /></picture>
+              </li>
+              <li class="guide-slide" aria-hidden="true">
+                <picture
+                  ><source
+                    media="(max-width: 1024px)"
+                    srcset="images/tablet_ending3.png" />
+                  <img
+                    src="images/pc_ending3.jpg"
+                    alt="남포 락 매장 사진 3"
+                    loading="lazy"
+                /></picture>
+              </li>
+              <li class="guide-slide" aria-hidden="true">
+                <picture
+                  ><source
+                    media="(max-width: 1024px)"
+                    srcset="images/tablet_ending4.png" />
+                  <img
+                    src="images/pc_ending4.jpg"
+                    alt="남포 락 매장 사진 4"
+                    loading="lazy"
+                /></picture>
+              </li>
+            </ul>
+            <div class="guide-slider-controls">
+              <button
+                class="guide-arrow guide-prev"
+                type="button"
+                aria-label="이전 매장 사진"
+              >
+                &#8249;</button
+              ><button
+                class="guide-arrow guide-next"
+                type="button"
+                aria-label="다음 매장 사진"
+              >
+                &#8250;
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- 공통 푸터 -->
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <img
+          class="footer-logo"
+          src="images/footer_logo.png"
+          alt="남포 ROCK Escape Room Cafe"
+        />
+        <div class="footer-info">
+          <strong>남포록</strong>
+          <div>사업자등록번호: 111-11-11111</div>
+          <div>주소: 부산광역시 중구 용두산길 37-55</div>
+        </div>
+        <nav class="footer-social" aria-label="SNS">
+          <a
+            href="https://www.instagram.com/nampo.rock/"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Instagram"
+            ><img src="images/insta.png" alt="" /></a
+          ><a href="https://www.facebook.com/" aria-label="Facebook"
+            ><img src="images/facebook.png" alt="" /></a
+          ><a href="https://blog.naver.com/" aria-label="Naver Blog"
+            ><img src="images/naver.png" alt=""
+          /></a>
+        </nav>
+      </div>
+    </footer>
+
+    <!-- 페이지 동작 스크립트 -->
+    <script src="js/common.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/swiper@12/swiper-bundle.min.js"></script>
+    <script src="js/main.js"></script>
+  </body>
+</html>

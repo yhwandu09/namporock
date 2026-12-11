@@ -1,0 +1,1760 @@
+/* 메인 슬라이드 배너 */
+.main-visual {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  overflow-anchor: none;
+  aspect-ratio: 1920 / 940;
+  background: var(--color-text-primary);
+}
+
+.main-visual-track {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+}
+
+.main-visual-slide {
+  position: absolute;
+  inset: 0;
+  display: none;
+  width: 100%;
+}
+
+.main-visual-slide.is-active {
+  display: block;
+  animation: main-visual-fade 500ms ease both;
+}
+
+.main-visual-slide img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.main-visual-slide picture {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.main-visual-controls {
+  position: absolute;
+  inset: 50% 0 auto;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 4%;
+  color: var(--color-white);
+  transform: translateY(-50%);
+}
+
+.main-visual-arrow {
+  display: block;
+  width: 44px;
+  height: 60px;
+  padding: 0;
+  border: 0;
+  color: var(--color-white);
+  background: transparent;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 54px;
+  font-weight: 400;
+  line-height: 1;
+  opacity: 0.78;
+  text-shadow: 0 1px 5px rgba(0, 0, 0, 0.45);
+  transition: opacity 180ms ease;
+}
+
+.main-visual-arrow:hover,
+.main-visual-arrow:focus-visible {
+  opacity: 1;
+}
+
+@keyframes main-visual-fade {
+  from { opacity: 0.55; }
+  to { opacity: 1; }
+}
+
+/* 태블릿 메인 슬라이드 */
+@media (max-width: 1024px) {
+  .main-visual-controls {
+    padding: 0 3%;
+  }
+
+  .main-visual-arrow {
+    width: 38px;
+    height: 52px;
+    font-size: 46px;
+  }
+}
+
+/* 모바일 메인 슬라이드 */
+@media (max-width: 600px) {
+  .main-visual {
+    aspect-ratio: 500 / 822;
+  }
+
+  .main-visual-controls {
+    padding: 0 12px;
+  }
+
+  .main-visual-arrow {
+    width: 30px;
+    height: 44px;
+    font-size: 40px;
+  }
+
+}
+
+/* 모션 최소화 설정 */
+@media (prefers-reduced-motion: reduce) {
+  .main-visual-slide.is-active {
+    animation: none;
+  }
+}
+
+/* 메인 소개 섹션 */
+.shop-intro {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: flex;
+  min-height: 100vh;
+  align-items: center;
+  padding: 0;
+  color: var(--color-text-primary);
+  background-color: var(--color-background-main);
+}
+
+.shop-intro::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.88' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.12'/%3E%3C/svg%3E");
+  content: "";
+  opacity: 0.22;
+  pointer-events: none;
+}
+
+.shop-intro-inner {
+  width: min(67.2%, 1276px);
+  min-height: 640px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1.2fr 0.78fr 1.05fr;
+  align-items: center;
+  gap: 3.3%;
+}
+
+.shop-intro-title {
+  grid-column: 3;
+  grid-row: 1;
+  align-self: start;
+  margin: 88px 0 0;
+  color: var(--color-text-burgundy);
+  font-family: "HUFS B", "SUIT", sans-serif;
+  font-size: 36px;
+  font-weight: 400;
+  line-height: 1.45;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.shop-intro-title span {
+  display: block;
+}
+
+.shop-intro-title-indent {
+  margin-left: 3em;
+}
+
+.shop-intro-gallery {
+  grid-column: 1 / 3;
+  grid-row: 1;
+  display: grid;
+  grid-template-columns: 1.15fr 0.75fr;
+  align-items: center;
+  gap: 8%;
+  padding-top: 74px;
+}
+
+.shop-intro-photo {
+  position: relative;
+  width: 100%;
+  margin: 0;
+  overflow: hidden;
+  aspect-ratio: 0.87;
+  background: transparent;
+  box-shadow: 5px 4px 10px 0 rgba(75, 46, 39, 0.5);
+  transition: transform 280ms ease;
+}
+
+.shop-intro-photo:hover {
+  z-index: 1;
+  transform: scale(1.04);
+}
+
+.shop-intro-image {
+  display: block;
+  width: 104%;
+  max-width: none;
+  height: 104%;
+  margin: -2%;
+  object-fit: cover;
+}
+
+.shop-intro-photo picture {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.shop-intro-photo-mobile {
+  display: none;
+}
+
+.shop-intro-image-stack {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 54px;
+  transform: translateY(3%);
+}
+
+.shop-intro-image-stack .shop-intro-photo:last-child {
+  width: 74%;
+  aspect-ratio: 1;
+  margin-left: 15%;
+}
+
+.shop-intro-title-tablet {
+  display: none;
+}
+
+.shop-intro-copy {
+  grid-column: 3;
+  grid-row: 1;
+  align-self: start;
+  padding-top: 310px;
+  font-size: 16px;
+  line-height: 1.7;
+}
+
+.shop-intro-copy p + p {
+  margin-top: 25px;
+}
+
+.shop-intro-more {
+  display: block;
+  width: 162px;
+  margin: 130px auto 0;
+  transition: opacity 180ms ease;
+}
+
+.shop-intro-more img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.shop-intro-more:hover,
+.shop-intro-more:focus-visible {
+  opacity: 0.78;
+}
+
+/* 메인 소개 섹션 진입 애니메이션 */
+.shop-intro-reveal-ready .shop-intro-title,
+.shop-intro-reveal-ready .shop-intro-copy p,
+.shop-intro-reveal-ready .shop-intro-more,
+.shop-intro-reveal-ready .shop-intro-photo {
+  opacity: 0;
+  translate: 0 22px;
+}
+
+.shop-intro-reveal-ready.is-visible .shop-intro-title,
+.shop-intro-reveal-ready.is-visible .shop-intro-copy p,
+.shop-intro-reveal-ready.is-visible .shop-intro-more,
+.shop-intro-reveal-ready.is-visible .shop-intro-photo {
+  animation: shop-intro-reveal 750ms cubic-bezier(0.22, 0.68, 0.25, 1) both;
+}
+
+.shop-intro-reveal-ready.is-visible .shop-intro-title { animation-delay: 0ms; }
+.shop-intro-reveal-ready.is-visible .shop-intro-photo-main,
+.shop-intro-reveal-ready.is-visible .shop-intro-photo-mobile { animation-delay: 140ms; }
+.shop-intro-reveal-ready.is-visible .shop-intro-image-stack .shop-intro-photo:first-child { animation-delay: 280ms; }
+.shop-intro-reveal-ready.is-visible .shop-intro-image-stack .shop-intro-photo:last-child { animation-delay: 420ms; }
+.shop-intro-reveal-ready.is-visible .shop-intro-copy p:first-child { animation-delay: 520ms; }
+.shop-intro-reveal-ready.is-visible .shop-intro-copy p:nth-child(2) { animation-delay: 640ms; }
+.shop-intro-reveal-ready.is-visible .shop-intro-more { animation-delay: 760ms; }
+
+@keyframes shop-intro-reveal {
+  from {
+    opacity: 0;
+    translate: 0 22px;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+/* 메인 소개 섹션 모션 최소화 설정 */
+@media (prefers-reduced-motion: reduce) {
+  .shop-intro-reveal-ready .shop-intro-title,
+  .shop-intro-reveal-ready .shop-intro-copy p,
+  .shop-intro-reveal-ready .shop-intro-more,
+  .shop-intro-reveal-ready .shop-intro-photo {
+    opacity: 1;
+    translate: none;
+    animation: none;
+  }
+}
+
+/* PC 메인 소개 콘텐츠 배치 */
+@media (min-width: 1025px) {
+  .shop-intro-title {
+    margin-top: 98px;
+  }
+
+  .shop-intro-gallery {
+    transform: translateY(-53px);
+  }
+
+  .shop-intro-image-stack {
+    transform: translateY(calc(3% - 22px));
+  }
+
+  .shop-intro-copy {
+    margin-left: 22px;
+    padding-top: 330px;
+    font-family: "SUIT", sans-serif;
+    font-size: 18px;
+    font-weight: 500;
+    line-height: 1.5;
+    letter-spacing: 0;
+  }
+
+  .shop-intro-more {
+    margin: 144px 0 0 auto;
+  }
+}
+
+/* 태블릿 메인 소개 섹션 */
+@media (max-width: 1024px) {
+  .shop-intro {
+    min-height: 0;
+    align-items: stretch;
+    padding: clamp(150px, 21.875vw, 224px) 0 170px;
+  }
+
+  .shop-intro-inner {
+    width: 80%;
+    min-height: 620px;
+    grid-template-columns: 1.4fr 0.8fr;
+    grid-template-rows: auto 1fr;
+    gap: 28px 7%;
+  }
+
+  .shop-intro-title {
+    display: none;
+  }
+
+  .shop-intro-title-tablet {
+    display: block;
+    grid-column: 1 / -1;
+    grid-row: 1;
+    margin: 20px 0 12px;
+    color: var(--color-text-burgundy);
+    font-family: "HUFS B", "SUIT", sans-serif;
+    font-size: clamp(26px, 4.43vw, 34px);
+    font-weight: 400;
+    line-height: 1.45;
+    text-align: center;
+    white-space: nowrap;
+  }
+
+  .shop-intro-gallery {
+    grid-column: 1;
+    grid-row: 2;
+    gap: 9%;
+    padding-top: 0;
+  }
+
+  .shop-intro-image-stack {
+    gap: 42px;
+    transform: translateY(4%);
+  }
+
+  .shop-intro-copy {
+    grid-column: 2;
+    grid-row: 2;
+    width: min(160px, calc(100% - 35px));
+    min-width: 0;
+    margin-left: 35px;
+    padding-top: 0;
+    font-size: 16px;
+  }
+
+  .shop-intro-copy p {
+    max-width: 100%;
+    overflow-wrap: break-word;
+  }
+
+  .shop-intro-more {
+    width: min(150px, 100%);
+    margin-top: 88px;
+  }
+}
+
+/* 태블릿 메인 소개 시안 배치 */
+@media (min-width: 601px) and (max-width: 1024px) {
+  .shop-intro {
+    padding-top: clamp(126px, 19.5vw, 200px);
+  }
+
+  .shop-intro-title-tablet {
+    margin-top: 6px;
+    font-size: 36px;
+  }
+
+  .shop-intro-gallery {
+    gap: 9%;
+    transform: translate(6px, 5px);
+  }
+
+  .shop-intro-photo-main {
+    width: 106%;
+  }
+
+  .shop-intro-image-stack {
+    width: 108%;
+    gap: 74px;
+    transform: translate(13px, calc(4% - 32px));
+  }
+
+  .shop-intro-copy {
+    width: min(180px, calc(100% - 35px));
+    margin-left: 51px;
+    padding-top: 96px;
+    font-family: "SUIT", sans-serif;
+    font-size: 18px;
+    font-weight: 500;
+    line-height: 1.5;
+    letter-spacing: 0;
+  }
+
+  .shop-intro-more {
+    width: min(162px, 100%);
+    margin-top: 103px;
+  }
+}
+
+/* 모바일 메인 소개 섹션 */
+@media (max-width: 600px) {
+  .shop-intro {
+    min-height: 0;
+    padding: 54px 0 150px;
+  }
+
+  .shop-intro-inner {
+    width: min(78%, 442px);
+    min-height: 0;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto auto;
+    align-items: stretch;
+    gap: 0;
+    margin-right: auto;
+    margin-left: auto;
+  }
+
+  .shop-intro-title-tablet {
+    display: block;
+    grid-column: 1;
+    grid-row: 1;
+    margin: 0 0 80px;
+    font-size: clamp(23px, 6.2vw, 32px);
+    line-height: 1.45;
+    text-align: center;
+  }
+
+  .shop-intro-gallery {
+    position: relative;
+    z-index: 0;
+    display: block;
+    width: 100%;
+    grid-column: 1;
+    grid-row: 2;
+    padding: 0;
+  }
+
+  .shop-intro-photo-main,
+  .shop-intro-image-stack {
+    display: none;
+  }
+
+  .shop-intro-photo-mobile {
+    display: block;
+    width: 100%;
+    aspect-ratio: 0.87;
+  }
+
+  .shop-intro-photo-mobile::after {
+    position: absolute;
+    z-index: 1;
+    inset: 0;
+    background: linear-gradient(180deg, transparent 48%, rgba(20, 14, 12, 0.78) 100%);
+    content: "";
+    pointer-events: none;
+  }
+
+  .shop-intro-copy {
+    position: relative;
+    z-index: 2;
+    grid-column: 1;
+    grid-row: 2;
+    align-self: end;
+    width: 100%;
+    min-width: 0;
+    margin: 0;
+    padding: 24px 6% 52px;
+    color: var(--color-beige);
+    background: transparent;
+  }
+
+  .shop-intro-copy p {
+    display: block;
+    text-align: right;
+  }
+
+  .shop-intro-copy p + p {
+    margin-top: 22px;
+  }
+
+  .shop-intro-more {
+    position: absolute;
+    top: 100%;
+    right: 6%;
+    width: 150px;
+    margin: 40px 0 0;
+  }
+
+  .shop-intro-photo:hover {
+    z-index: 1;
+    transform: scale(1.04);
+  }
+
+  .shop-intro-copy p {
+    transition: transform 280ms ease;
+    transform-origin: right center;
+  }
+
+  .shop-intro-gallery:has(.shop-intro-photo-mobile:hover) + .shop-intro-copy p {
+    transform: scale(1.04);
+  }
+
+  .shop-tablet-break {
+    display: none;
+  }
+}
+
+/* 테마 카드 슬라이드 */
+.thema-section {
+  position: relative;
+  isolation: isolate;
+  min-height: 928px;
+  overflow: hidden;
+  padding: 78px 0 70px;
+  color: var(--color-text-subtitle);
+  background-color: var(--color-text-burgundy);
+  background-image: url("../images/themabg.jpg");
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
+}
+
+.thema-section::before {
+  position: absolute;
+  z-index: 0;
+  inset: 0 0 auto;
+  height: min(34vw, 646px);
+  background-image: url("../images/themabg-1.png");
+  background-position: center top;
+  background-repeat: no-repeat;
+  background-size: 100% auto;
+  content: "";
+  opacity: 0.54;
+  pointer-events: none;
+}
+
+.thema-heading {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+}
+
+.thema-heading h2 {
+  color: var(--color-text-subtitle);
+  font-family: "HUFS B", "SUIT", sans-serif;
+  font-size: 36px;
+  font-weight: 400;
+  line-height: normal;
+  letter-spacing: 0;
+  text-shadow: 3px 4px 4px rgba(0, 0, 0, 0.58);
+}
+
+.thema-heading p {
+  margin-top: 9px;
+  color: var(--color-text-subtitle);
+  font-family: "SUIT", sans-serif;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: normal;
+  letter-spacing: 0;
+}
+
+.thema-heading p span {
+  color: #d7b87a;
+}
+
+.thema-swiper {
+  position: relative;
+  z-index: 1;
+  width: 80%;
+  margin: 72px 0 0 auto;
+  overflow: visible;
+  cursor: grab;
+  user-select: none;
+}
+
+/* PC 테마 슬라이드 시작 위치 */
+@media (min-width: 1025px) {
+  .thema-swiper {
+    width: 80%;
+    margin-left: 20%;
+  }
+}
+
+.thema-swiper:active {
+  cursor: grabbing;
+}
+
+.thema-swiper .swiper-wrapper {
+  align-items: stretch;
+}
+
+.thema-swiper .swiper-slide {
+  height: auto;
+}
+
+.thema-card {
+  height: 100%;
+  min-height: 596px;
+  padding: 27px 19px 23px;
+  color: var(--color-text-primary);
+  background-color: #E3DCCF;
+  text-align: center;
+}
+
+/* 화면 진입 시 테마 카드 순차 등장 */
+.thema-reveal-ready .thema-heading {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 750ms ease, transform 750ms ease;
+}
+
+.thema-reveal-ready.is-visible .thema-heading {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.thema-reveal-ready .thema-card {
+  opacity: 0;
+  transform: translateY(26px);
+  transition: opacity 700ms ease, transform 700ms ease;
+}
+
+.thema-reveal-ready.is-visible .thema-card {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.thema-reveal-ready .swiper-slide:nth-child(1) .thema-card { transition-delay: 0ms; }
+.thema-reveal-ready .swiper-slide:nth-child(2) .thema-card { transition-delay: 140ms; }
+.thema-reveal-ready .swiper-slide:nth-child(3) .thema-card { transition-delay: 280ms; }
+.thema-reveal-ready .swiper-slide:nth-child(4) .thema-card { transition-delay: 420ms; }
+
+.thema-card-image {
+  display: block;
+  width: 100%;
+  aspect-ratio: 366 / 416;
+  object-fit: cover;
+}
+
+.thema-card h3 {
+  margin: 27px 0 18px;
+  color: #4A1417;
+  font-family: "HUFS B", "SUIT", sans-serif;
+  font-size: 20px;
+  font-weight: 400;
+  line-height: 1.35;
+}
+
+.thema-card p {
+  color: #443c32;
+  font-family: "SUIT", sans-serif;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.5;
+}
+
+.thema-swiper .swiper-slide:nth-child(2) .thema-card h3,
+.thema-swiper .swiper-slide:nth-child(3) .thema-card h3 {
+  margin-bottom: 28px;
+}
+
+.thema-swiper .swiper-slide:nth-child(1) .thema-card p strong,
+.thema-swiper .swiper-slide:nth-child(2) .thema-card p strong {
+  font-weight: 700;
+}
+
+.thema-swiper .swiper-slide:nth-child(2) .thema-card p strong {
+  color: #a31820;
+}
+
+.thema-swiper .swiper-slide:nth-child(3) .thema-card p strong,
+.thema-swiper .swiper-slide:nth-child(4) .thema-card p strong {
+  font-weight: 600;
+}
+
+/* 태블릿 테마 카드 슬라이드 */
+@media (max-width: 1024px) {
+  .thema-section {
+    min-height: 960px;
+    padding: 78px 0 70px;
+  }
+
+  .thema-section::before {
+    height: 34vw;
+  }
+
+  .thema-swiper {
+    width: 90%;
+    margin-top: 57px;
+    margin-left: 9.5%;
+  }
+
+  .thema-card {
+    min-height: 596px;
+  }
+}
+
+/* 모바일 테마 카드 슬라이드 */
+@media (max-width: 600px) {
+  .thema-section {
+    min-height: 100vh;
+    padding: 70px 0 60px;
+    background-position: center;
+  }
+
+  .thema-section::before {
+    height: 170px;
+    background-size: 100% auto;
+    opacity: 0.54;
+  }
+
+  .thema-heading h2 {
+    font-size: 36px;
+  }
+
+  .thema-heading p {
+    margin-top: 8px;
+    font-size: 16px;
+  }
+
+  .thema-swiper {
+    width: min(100% - 60px, 405px);
+    height: 616px;
+    margin: 58px auto 0;
+    overflow: visible;
+    cursor: grab;
+  }
+
+  .thema-swiper .swiper-slide {
+    height: 100%;
+  }
+
+  .thema-card {
+    min-height: 0;
+    height: 100%;
+    padding: 27px 19px 36px;
+  }
+
+  .thema-swiper .swiper-slide .thema-card h3 {
+    margin-bottom: 8px;
+    font-size: 20px;
+  }
+
+  .thema-swiper .swiper-slide:nth-child(1) .thema-card h3,
+  .thema-swiper .swiper-slide:nth-child(4) .thema-card h3 {
+    margin-bottom: 18px;
+  }
+
+  .thema-card p {
+    font-size: 16px;
+  }
+}
+
+/* 테마 카드 모션 최소화 설정 */
+@media (prefers-reduced-motion: reduce) {
+  .thema-reveal-ready .thema-heading,
+  .thema-reveal-ready.is-visible .thema-heading,
+  .thema-reveal-ready .thema-card,
+  .thema-reveal-ready.is-visible .thema-card {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+/* 고객 리뷰 섹션 */
+.review-section {
+  position: relative;
+  min-height: 1666px;
+  overflow: hidden;
+  padding: 88px 0 100px;
+  color: var(--color-text-primary);
+  background-color: var(--color-background-main);
+  background-image: url("../images/review_bg.jpg");
+  background-position: center top;
+  background-repeat: no-repeat;
+  background-size: cover;
+}
+
+.review-inner {
+  width: min(1100px, calc(100% - 64px));
+  margin: 0 auto;
+}
+
+.review-heading {
+  color: var(--color-text-subtitle);
+  font-family: "HUFS B", "SUIT", sans-serif;
+  font-size: 36px;
+  font-weight: 400;
+  line-height: 1.35;
+  text-align: center;
+  text-shadow: 2px 3px 0 rgba(38, 72, 110, 0.85);
+}
+
+.review-swiper {
+  width: 100%;
+  margin-top: 94px;
+  overflow: visible;
+}
+
+.review-swiper.swiper {
+  overflow: visible;
+}
+
+.review-swiper > .swiper-wrapper {
+  position: static;
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.review-swiper .swiper-slide {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-bottom: 140px;
+}
+
+.review-card {
+  position: relative;
+  width: min(684px, 100%);
+  aspect-ratio: 684 / 288;
+  margin: 0;
+}
+
+.review-card-frame {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.review-card-frame img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: fill;
+}
+
+.review-card-label {
+  position: absolute;
+  z-index: 2;
+  top: -43px;
+  left: 42px;
+  margin: 0;
+  color: #fff;
+  font-family: "HUFS B", "SUIT", sans-serif;
+  font-size: 20px;
+  font-weight: 400;
+  line-height: 1.5;
+  white-space: nowrap;
+}
+
+.review-swiper .swiper-slide:nth-child(3) .review-card-label {
+  color: #4a1417;
+}
+
+.review-avatar {
+  position: absolute;
+  z-index: 3;
+  top: 61px;
+  left: 30px;
+  display: block;
+  width: 169px;
+  height: 169px;
+}
+
+.review-lock {
+  position: absolute;
+  z-index: 6;
+  top: 43px;
+  left: 41px;
+  display: block;
+  width: 33px;
+  height: 56px;
+}
+
+.review-card-copy {
+  position: absolute;
+  z-index: 4;
+  inset: 0;
+}
+
+.review-card-copy h4 {
+  position: absolute;
+  top: 43px;
+  left: 30%;
+  right: 4%;
+  margin: 0;
+  color: #4a1417;
+  font-family: "HUFS B", "SUIT", sans-serif;
+  font-size: 32px;
+  font-weight: 400;
+  line-height: 1.5;
+  letter-spacing: 0;
+  white-space: nowrap;
+}
+
+.review-mobile-break {
+  display: none;
+}
+
+.review-swiper .swiper-slide .review-mobile-copy {
+  display: none;
+}
+
+@media (min-width: 601px) {
+  .review-swiper .swiper-slide:nth-child(2) .review-card-copy h4 {
+    left: 21%;
+    transform: scaleX(0.92);
+    transform-origin: left top;
+  }
+}
+
+.review-card-body {
+  position: absolute;
+  top: 110px;
+  left: 32%;
+  right: 3%;
+  margin: 0;
+  color: #333;
+  font-family: "SUIT", sans-serif;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.5;
+}
+
+.review-card-summary {
+  position: absolute;
+  right: 5%;
+  bottom: 48px;
+  left: 4%;
+  margin: 0;
+  color: #333;
+  font-family: "SUIT", sans-serif;
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.5;
+  text-align: right;
+  white-space: nowrap;
+}
+
+/* PC·태블릿 첫 번째와 두 번째 리뷰 부제목 위치 */
+.review-swiper .swiper-slide:first-child .review-card-summary {
+  bottom: 36px;
+}
+
+.review-swiper .swiper-slide:nth-child(2) .review-card-summary {
+  bottom: 36px;
+}
+
+.review-card-category,
+.review-card-reviewer {
+  display: none;
+}
+
+.review-author {
+  position: absolute;
+  top: 100%;
+  right: 32px;
+  margin: 10px 0 0;
+  color: #210404;
+  font-family: "SUIT", sans-serif;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.5;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.review-swiper .swiper-slide:nth-child(2) .review-card {
+  margin-left: 35.7%;
+}
+
+/* PC·태블릿 리뷰 카드 순차 등장 */
+.review-reveal-ready .review-heading,
+.review-reveal-ready .review-card {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 750ms ease, transform 750ms ease;
+}
+
+.review-reveal-ready .review-heading.is-visible,
+.review-reveal-ready .review-card.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.review-reveal-ready .review-swiper .swiper-slide:nth-child(1) .review-card {
+  transition-delay: 180ms;
+}
+
+.review-reveal-ready .review-swiper .swiper-slide:nth-child(2) .review-card {
+  transition-delay: 420ms;
+}
+
+.review-reveal-ready .review-swiper .swiper-slide:nth-child(3) .review-card {
+  transition-delay: 660ms;
+}
+
+/* 태블릿 리뷰 카드 */
+@media (max-width: 1024px) {
+  .review-section {
+    min-height: 1700px;
+    padding: 88px 0 100px;
+  }
+
+  .review-inner {
+    width: min(684px, calc(100% - 48px));
+  }
+
+  .review-swiper {
+    margin-top: 172px;
+  }
+
+  .review-swiper .swiper-slide {
+    margin-bottom: 122px;
+  }
+
+  .review-swiper .swiper-slide:nth-child(2) .review-card {
+    margin-left: 0;
+  }
+}
+
+/* 좁은 태블릿 리뷰 카드 비율 조정 */
+@media (min-width: 601px) and (max-width: 730px) {
+  .review-card-copy {
+    inset: 0 auto auto 0;
+    width: 123.5%;
+    height: 123.5%;
+    transform: scale(0.81);
+    transform-origin: top left;
+  }
+
+  .review-avatar,
+  .review-lock {
+    transform: scale(0.81);
+    transform-origin: top left;
+  }
+
+  .review-avatar { top: 49px; left: 24px; }
+  .review-lock { top: 35px; left: 33px; }
+
+  .review-card-label {
+    top: -35px;
+    left: 34px;
+    font-size: 16px;
+    transform: scale(0.81);
+    transform-origin: left bottom;
+  }
+
+  .review-author {
+    right: 26px;
+    margin-top: 8px;
+    font-size: 13px;
+  }
+}
+
+@media (min-width: 630px) and (max-width: 669px) {
+  .review-card-copy {
+    width: 115%;
+    height: 115%;
+    transform: scale(0.87);
+  }
+
+  .review-avatar,
+  .review-lock {
+    transform: scale(0.87);
+  }
+
+  .review-avatar { top: 53px; left: 26px; }
+  .review-lock { top: 37px; left: 36px; }
+
+  .review-card-label {
+    top: -37px;
+    left: 36px;
+    font-size: 17px;
+    transform: scale(0.87);
+  }
+
+  .review-author {
+    right: 28px;
+    font-size: 14px;
+  }
+}
+
+@media (min-width: 670px) and (max-width: 709px) {
+  .review-card-copy {
+    width: 107.5%;
+    height: 107.5%;
+    transform: scale(0.93);
+  }
+
+  .review-avatar,
+  .review-lock {
+    transform: scale(0.93);
+  }
+
+  .review-avatar { top: 57px; left: 28px; }
+  .review-lock { top: 40px; left: 38px; }
+
+  .review-card-label {
+    top: -40px;
+    left: 39px;
+    font-size: 19px;
+    transform: scale(0.93);
+  }
+
+  .review-author {
+    right: 30px;
+    font-size: 15px;
+  }
+}
+
+@media (min-width: 710px) and (max-width: 730px) {
+  .review-card-copy {
+    width: 102%;
+    height: 102%;
+    transform: scale(0.98);
+  }
+
+  .review-avatar,
+  .review-lock {
+    transform: scale(0.98);
+  }
+
+  .review-avatar { top: 60px; left: 29px; }
+  .review-lock { top: 42px; left: 40px; }
+
+  .review-card-label {
+    top: -42px;
+    left: 41px;
+    font-size: 20px;
+    transform: scale(0.98);
+  }
+
+  .review-author {
+    right: 31px;
+    font-size: 16px;
+  }
+}
+
+/* 모바일 리뷰 카드 슬라이드 */
+@media (max-width: 600px) {
+  .review-section {
+    min-height: 100vh;
+    padding: 78px 0 70px;
+    background-position: center top;
+    background-size: auto 100%;
+  }
+
+  .review-inner {
+    width: 100%;
+  }
+
+  .review-heading {
+    width: calc(100% - 32px);
+    margin: 0 auto;
+    font-size: 36px;
+    line-height: 1.4;
+  }
+
+  .review-swiper {
+    width: 100%;
+    margin-top: 65px;
+    overflow: visible;
+  }
+
+  .review-swiper > .swiper-wrapper {
+    position: relative;
+    display: flex;
+    height: min(calc(132.14vw - 55.5px), 555px);
+  }
+
+  .review-swiper .swiper-slide {
+    flex-shrink: 0;
+    width: min(calc(100vw - 42px), 420px);
+    height: min(calc(132.14vw - 55.5px), 555px);
+    margin: 0;
+  }
+
+  .review-card {
+    width: 100%;
+    height: 100%;
+    aspect-ratio: 420 / 555;
+  }
+
+  .review-card-label {
+    display: none;
+  }
+
+  .review-avatar {
+    top: 28%;
+    left: 14%;
+    width: 149.62px;
+    height: 149.27px;
+  }
+
+  .review-lock {
+    top: 25%;
+    left: 16.5%;
+    width: 29.08px;
+    height: 49.55px;
+  }
+
+  .review-card-copy h4 {
+    top: 8%;
+    left: 0;
+    right: 0;
+    color: #4a1417;
+    font-size: 32px;
+    line-height: 1.5;
+    transform: none;
+    text-align: center;
+    white-space: normal;
+  }
+
+  .review-swiper .swiper-slide:first-child .review-card-copy h4 {
+    top: 11.5%;
+    font-size: clamp(20px, calc(7.62vw - 3.2px), 32px);
+    white-space: nowrap;
+  }
+
+  .review-swiper .swiper-slide:nth-child(2) .review-card-copy h4 {
+    top: 7%;
+    font-size: clamp(20px, calc(7.62vw - 3.2px), 32px);
+    line-height: 1.5;
+    transform: none;
+  }
+
+  .review-swiper .swiper-slide:first-child .review-card-copy h4 .review-mobile-break {
+    display: none;
+  }
+
+  .review-mobile-break {
+    display: inline;
+  }
+
+  .review-card-category,
+  .review-card-reviewer {
+    position: absolute;
+    display: block;
+    right: 8%;
+    width: 42%;
+    margin: 0;
+    color: rgba(38, 72, 110, 0.5);
+    font-family: "HUFS B", "SUIT", sans-serif;
+    font-size: 20px;
+    font-weight: 400;
+    line-height: 1.5;
+    text-align: center;
+  }
+
+  .review-card-category {
+    top: 29%;
+    font-family: "HUFS B", "SUIT", sans-serif;
+    font-size: 20px;
+    font-weight: 400;
+    line-height: 1.5;
+    color: rgba(38, 72, 110, 0.5);
+    letter-spacing: 0;
+  }
+
+  .review-swiper .swiper-slide:first-child .review-card-category {
+    top: 26%;
+    right: 8%;
+    width: 34%;
+    font-size: clamp(13px, calc(4.76vw - 2px), 20px);
+  }
+
+  .review-card-reviewer {
+    top: 46%;
+    color: #210404;
+    font-family: "SUIT", sans-serif;
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 1.5;
+    letter-spacing: 0;
+  }
+
+  .review-swiper .swiper-slide:first-child .review-card-reviewer {
+    top: 45%;
+    right: 8%;
+    width: 34%;
+    font-size: clamp(11px, calc(3.81vw - 1.6px), 16px);
+  }
+
+  .review-card-body {
+    top: 59%;
+    right: 6%;
+    left: 6%;
+    color: #333333;
+    font-family: "SUIT", sans-serif;
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 1.5;
+    letter-spacing: 0;
+    text-align: center;
+  }
+
+  .review-card-body .review-desktop-break {
+    display: inline;
+  }
+
+  .review-swiper .swiper-slide:nth-child(2) .review-mobile-copy {
+    display: block;
+  }
+
+  .review-swiper .swiper-slide:nth-child(3) .review-mobile-copy {
+    display: block;
+  }
+
+  .review-swiper .swiper-slide:nth-child(2) .review-desktop-copy {
+    display: none;
+  }
+
+  .review-swiper .swiper-slide:nth-child(3) .review-desktop-copy {
+    display: none;
+  }
+
+  .review-swiper .swiper-slide:first-child .review-card-body {
+    top: 58%;
+    right: 4%;
+    left: 4%;
+    font-size: clamp(11px, calc(3.81vw - 1.6px), 16px);
+  }
+
+  .review-swiper .swiper-slide:nth-child(2) .review-card-body {
+    top: 58%;
+    font-size: clamp(11px, calc(3.81vw - 1.6px), 16px);
+  }
+
+  .review-card-summary {
+    right: 8%;
+    bottom: 2%;
+    left: 8%;
+    color: #333333;
+    font-family: "SUIT", sans-serif;
+    font-size: 20px;
+    font-weight: 600;
+    line-height: 1.5;
+    letter-spacing: 0;
+    text-align: center;
+    white-space: normal;
+  }
+
+  .review-swiper .swiper-slide:first-child .review-card-summary {
+    bottom: 6%;
+    right: 6%;
+    left: 6%;
+    font-size: clamp(13px, calc(4.76vw - 2px), 20px);
+  }
+
+  .review-swiper .swiper-slide:nth-child(2) .review-card-summary {
+    top: 83%;
+    right: 8%;
+    bottom: auto;
+    left: 8%;
+    font-size: clamp(12px, calc(4.76vw - 3px), 20px);
+    line-height: 1.5;
+  }
+
+  .review-swiper .swiper-slide:nth-child(3) .review-card-summary {
+    top: 83%;
+    right: 8%;
+    bottom: auto;
+    left: 8%;
+    font-size: clamp(12px, calc(4.76vw - 3px), 20px);
+    line-height: 1.5;
+  }
+
+  .review-author {
+    display: none;
+  }
+
+  .review-reveal-ready .review-heading,
+  .review-reveal-ready .review-card {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+/* 리뷰 모션 최소화 설정 */
+@media (prefers-reduced-motion: reduce) {
+  .review-reveal-ready .review-heading,
+  .review-reveal-ready .review-card {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+/* 매장 안내 및 마무리 사진 슬라이드 */
+.guide-section {
+  position: relative;
+  min-height: 1216px;
+  overflow: hidden;
+  padding: 120px 0 170px;
+  color: var(--color-beige);
+  background: linear-gradient(180deg, #26486E 0%, #26486E 58%, #333333 100%);
+}
+
+.guide-inner {
+  width: min(1492px, calc(100% - 80px));
+  margin: 0 auto;
+}
+
+.guide-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  padding: 0 7.5%;
+}
+
+.guide-heading h2 {
+  color: var(--color-beige);
+  font-family: "HUFS B", "SUIT", sans-serif;
+  font-size: 36px;
+  font-weight: 400;
+  line-height: 1.25;
+}
+
+.guide-links {
+  display: flex;
+  align-items: center;
+  gap: clamp(28px, 3vw, 58px);
+  padding-top: 22px;
+  color: var(--color-beige);
+  font-family: "SUIT", sans-serif;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.4;
+}
+
+.guide-links a {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+/* 좁은 태블릿에서 안내 링크와 화살표를 한 줄로 유지 */
+@media (min-width: 601px) and (max-width: 730px) {
+  .guide-links {
+    flex-shrink: 0;
+    gap: 16px;
+  }
+
+  .guide-links a {
+    flex-shrink: 0;
+    white-space: nowrap;
+  }
+}
+
+.guide-bar {
+  display: block;
+  width: 100%;
+  margin-top: -2px;
+}
+
+.guide-bar img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.guide-address,
+.guide-hours {
+  margin: 42px 0 0 7.5%;
+  color: var(--color-beige);
+  font-family: "SUIT", sans-serif;
+  font-size: 20px;
+  font-weight: 400;
+  line-height: 1.5;
+}
+
+.guide-hours {
+  margin-top: 8px;
+  font-size: 16px;
+}
+
+.guide-slider {
+  position: relative;
+  width: min(1420px, 100%);
+  aspect-ratio: 1420 / 744;
+  margin: 58px auto 0;
+  overflow: hidden;
+  background: rgba(0, 0, 0, 0.12);
+}
+
+.guide-reveal-ready .guide-slider {
+  opacity: 0;
+  transform: scale(0.94);
+  transition: opacity 850ms ease, transform 850ms cubic-bezier(0.2, 0.7, 0.25, 1);
+}
+
+.guide-reveal-ready .guide-slider.is-visible {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.guide-slider-track {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.guide-slide {
+  position: absolute;
+  inset: 0;
+  display: none;
+  width: 100%;
+  height: 100%;
+}
+
+.guide-slide.is-active {
+  display: block;
+  animation: main-visual-fade 500ms ease both;
+}
+
+.guide-slide picture,
+.guide-slide img {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.guide-slide img {
+  object-fit: cover;
+}
+
+/* PC 네 번째 엔딩 사진의 가장자리 틈을 가리기 위해 미세 확대 */
+@media (min-width: 1025px) {
+  .guide-slide:nth-child(4) img {
+    transform: scale(1.01);
+  }
+}
+
+.guide-slider-controls {
+  position: absolute;
+  inset: 50% 0 auto;
+  z-index: 2;
+  display: flex;
+  justify-content: space-between;
+  padding: 0 18px;
+  transform: translateY(-50%);
+}
+
+.guide-arrow {
+  display: block;
+  width: 44px;
+  height: 60px;
+  padding: 0;
+  border: 0;
+  color: var(--color-white);
+  background: transparent;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 54px;
+  font-weight: 400;
+  line-height: 1;
+  opacity: 0.82;
+  text-shadow: 0 1px 5px rgba(0, 0, 0, 0.5);
+  transition: opacity 180ms ease;
+}
+
+.guide-arrow:hover,
+.guide-arrow:focus-visible {
+  opacity: 1;
+}
+
+/* 태블릿 매장 안내 섹션 */
+@media (max-width: 1024px) {
+  .guide-section {
+    min-height: 1024px;
+    padding: 160px 0 70px;
+  }
+
+  .guide-inner {
+    width: min(857px, calc(100% - 80px));
+  }
+
+  .guide-heading {
+    padding: 0 6.5%;
+  }
+
+  .guide-heading h2 {
+    font-size: 36px;
+  }
+
+  .guide-links {
+    gap: 28px;
+    padding-top: 19px;
+    font-size: 16px;
+  }
+
+  .guide-address,
+  .guide-hours {
+    margin-left: 6.5%;
+  }
+
+  .guide-address {
+    margin-top: 20px;
+  }
+
+  .guide-slider {
+    width: min(779px, 100%);
+    aspect-ratio: 779 / 563;
+    margin-top: 80px;
+  }
+}
+
+/* 모바일 매장 안내 섹션 */
+@media (max-width: 600px) {
+  .guide-section {
+    min-height: 100vh;
+    padding: 120px 0 60px;
+  }
+
+  .guide-inner {
+    display: flex;
+    width: min(442px, calc(100% - 56px));
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .guide-heading {
+    display: contents;
+  }
+
+  .guide-heading h2 {
+    order: 1;
+    font-size: 36px;
+    line-height: 1.25;
+    text-align: center;
+  }
+
+  .guide-bar {
+    order: 2;
+    margin-top: 6px;
+  }
+
+  .guide-address,
+  .guide-hours {
+    margin: 4px 0 0;
+    font-size: 16px;
+    text-align: center;
+  }
+
+  .guide-address {
+    font-size: 20px;
+  }
+
+  .guide-address {
+    order: 3;
+  }
+
+  .guide-hours {
+    order: 4;
+    margin-top: 8px;
+    font-size: 16px;
+  }
+
+  .guide-links {
+    order: 5;
+    justify-content: center;
+    gap: 30px;
+    margin-top: 20px;
+    padding: 0;
+    font-size: 16px;
+  }
+
+  .guide-slider {
+    order: 6;
+    width: 100%;
+    aspect-ratio: 779 / 563;
+    margin-top: 59px;
+  }
+
+  .guide-slider-controls {
+    padding: 0 8px;
+  }
+
+  .guide-arrow {
+    width: 34px;
+    height: 46px;
+    font-size: 42px;
+  }
+}
+
+/* 슬라이드 모션 최소화 설정 */
+@media (prefers-reduced-motion: reduce) {
+  .guide-slide.is-active {
+    animation: none;
+  }
+
+  .guide-reveal-ready .guide-slider,
+  .guide-reveal-ready .guide-slider.is-visible {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
